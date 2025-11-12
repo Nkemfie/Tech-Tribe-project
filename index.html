@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to EduTribe - Learn, Grow, Achieve</title>
+
+  
+
+      <link href="../../pages/style/style.css" rel="stylesheet">
+  <link rel="stylesheet" href="pages/vendor/bootstrap-5.0.2-dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="pages/vendor/package/font/bootstrap-icons.css">
+
+    <style>
+        /* light Theme  */
+        :root, [data-bs-theme="light"] {
+            --et-primary-color: #0dcf0d; 
+            --et-light-green: #eafbe6; 
+            --et-header-bg: #ffffff;
+            --et-body-bg: #ffffff; 
+            --et-text-color: #212529;
+            --et-heading-color: #212529;
+            --et-shadow-md: 0 4px 12px rgba(0, 0, 0, 0.05); 
+            --et-shadow-lg: 0 10px 20px rgba(0, 0, 0, 0.1); 
+            --et-gradient: linear-gradient(135deg, #0dcf0d, #28a745);
+        }
+
+        /* Dark Theme variables*/
+        [data-bs-theme="dark"] {
+            --et-body-bg: #18191a; 
+            --et-text-color: #e4e6eb; 
+            --et-heading-color: #eafbe6;
+            --et-header-bg: #242526; 
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--et-body-bg);
+            color: var(--et-text-color);
+            transition: all 0.3s ease;
+        }
+
+        /* Custom Button Styling */
+        .btn-primary-custom {
+            background: var(--et-gradient);
+            border: none;
+            color: white;
+            padding: 0.75rem 2rem;
+            border-radius: 50px; 
+            font-weight: 600;
+            box-shadow: 0 8px 15px rgba(13, 207, 13, 0.4);
+            transition: all 0.3s ease;
+        }
+        .btn-primary-custom:hover {
+            box-shadow: 0 5px 10px rgba(13, 207, 13, 0.6);
+            transform: translateY(-2px);
+            background: linear-gradient(135deg, #28a745, #0dcf0d);
+        }
+        
+        .hero-section {
+            min-height: 85vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 4rem 1rem;
+            text-align: center;
+            background-color: var(--et-light-green); /* Subtle green background */
+        }
+
+        .hero-title {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 900;
+            color: var(--et-heading-color);
+            line-height: 1.1;
+        }
+        
+        .text-primary-custom {
+            color: var(--et-primary-color) !important;
+        }
+
+        .feature-card {
+            border: none;
+            border-radius: 1rem;
+            box-shadow: var(--et-shadow-md);
+            padding: 1.5rem;
+            transition: transform 0.3s ease;
+            background-color: var(--et-header-bg);
+        }
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--et-shadow-lg);
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Bar  -->
+    <nav class="navbar navbar-expand-lg navbar-light border-bottom sticky-top" style="background-color: var(--et-header-bg);">
+        <div class="container-lg">
+            <a class="navbar-brand d-flex align-items-center" href="#">
+                <span class="text-white p-2 me-2 rounded fw-bold fs-5" style="background-color: var(--et-primary-color);">ET</span>
+                <span class="fw-bold fs-4" style="color: var(--et-heading-color);">EduTribe</span>
+            </a>
+            <div class="d-flex ms-auto">
+                <a href="#" class="btn btn-outline-secondary me-2 rounded-pill d-none d-sm-block">Explore</a>
+                <a href="pages/auth/register.html" class="btn btn-primary-custom rounded-pill">Sign Up</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 1. Hero Section: Motivational and Charming -->
+    <section class="hero-section">
+        <div class="container-lg">
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <h1 class="hero-title mb-4">
+                        Your Journey to <span class="text-primary-custom">Brilliance</span> Starts Here.
+                    </h1>
+                    <p class="lead mb-5 text-muted mx-auto" style="max-width: 700px;">
+                        Unlock your potential with lessons crafted for curiosity. At EduTribe, we believe learning should be an adventure—charming, engaging, and deeply rewarding.
+                    </p>
+                    <div class="d-grid gap-3 d-sm-flex justify-content-sm-center">
+                        <a href="#" class="btn btn-primary-custom  btn-lg">
+                            Start Learning Today <i class="bi bi-arrow-right-short ms-1"></i>
+                        </a>
+                        <a href="#" class="btn btn-outline-secondary btn-lg rounded-pill">
+                            Take a Tour
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!--  Features Section -->
+    <section class="py-5" style="background-color: var(--et-body-bg);">
+        <div class="container-lg py-5">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold" style="color: var(--et-heading-color);">Why Our Tribe Flourishes</h2>
+                <p class="lead text-muted">A little charm goes a long way in education.</p>
+            </div>
+            
+            <div class="row g-4 justify-content-center">
+                
+                <div class="col-md-6 col-lg-4">
+                    <div class="feature-card text-center">
+                        <i class="bi bi-gem fs-1 text-primary-custom mb-3"></i>
+                        <h5 class="fw-bold">Spark Your Inner Gem</h5>
+                        <p class="text-muted mb-0">Discover learning paths tailored just for you. No more generic roadmaps—just pure, personalized growth.</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4">
+                    <div class="feature-card text-center">
+                        <i class="bi bi-lightning-charge-fill fs-1 text-primary-custom mb-3"></i>
+                        <h5 class="fw-bold">Lessons That Electrify</h5>
+                        <p class="text-muted mb-0">Forget dull textbooks. Our content is lively, animated, and designed to keep your focus sharp and your mind inspired.</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4">
+                    <div class="feature-card text-center">
+                        <i class="bi bi-tree-fill fs-1 text-primary-custom mb-3"></i>
+                        <h5 class="fw-bold">Grow With Your Peers</h5>
+                        <p class="text-muted mb-0">Join a supportive tribe of learners. Share insights, celebrate milestones, and find motivation in every connection.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-4 mt-5 border-top" style="background-color: var(--et-header-bg);">
+        <div class="container-lg text-center">
+            <p class="mb-0 text-muted small">&copy; 2025 EduTribe. All Rights Reserved. | <a href="#" class="text-primary-custom text-decoration-none">Privacy Policy</a></p>
+        </div>
+    </footer>
+
+    <!-- BOOTSTRAP Bundle -->
+    <script src="pages/vendor/bootstrap-5.0.2-dist/js/bootstrap.bundle.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | EduTribe</title>
+
+      <link href="../../pages/style/style.css" rel="stylesheet">
+  <link rel="stylesheet" href="../../pages/vendor/bootstrap-5.0.2-dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="../../pages/vendor/package/font/bootstrap-icons.css">
+    <style>
+        /* Custom Theme Variables (Light Mode Default) */
+        :root, [data-bs-theme="light"] {
+            --et-primary-color: #0dcf0d; 
+            --et-light-green: #eafbe6; 
+            --et-header-bg: #ffffff;
+            --et-body-bg: #f0f2f5; 
+            --et-text-color: #212529;
+            --et-card-bg: #ffffff;
+            --et-hover-bg: #e4e6eb;
+            --et-shadow-sm: 0 1px 4px rgba(0, 0, 0, 0.1); 
+            --et-shadow-md: 0 3px 8px rgba(0, 0, 0, 0.15); 
+            --et-font-size-base: 1rem;
+        }
+
+        /* Dark Theme Variables */
+        [data-bs-theme="dark"] {
+            --et-primary-color: #0dcf0d;
+            --et-light-green: #294030;
+            --et-header-bg: #242526; 
+            --et-body-bg: #18191a; 
+            --et-text-color: #e4e6eb; 
+            --et-card-bg: #242526;
+            --et-hover-bg: #3a3b3c;
+            --et-shadow-sm: 0 1px 4px rgba(255, 255, 255, 0.05); 
+            --et-shadow-md: 0 3px 8px rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            background-color: var(--et-body-bg);
+            color: var(--et-text-color);
+            display: flex; /* Flex container for the fixed sidebar and main content */
+        }
+        .navbar {
+            background-color: var(--et-header-bg) !important;
+            border-bottom: 1px solid var(--et-hover-bg);
+            box-shadow: var(--et-shadow-md) !important;
+        }
+        .navbar-brand .fw-bold {
+             font-size: 1.5rem;
+             color: var(--et-primary-color) !important;
+        }
+        .card {
+            background-color: var(--et-card-bg);
+            border: none;
+            border-radius: 0.75rem; 
+            box-shadow: var(--et-shadow-sm); 
+        }
+
+        /* Dashboard-Specific Layout Styles */
+        #sidebar-wrapper {
+            width: 250px;
+            min-width: 250px;
+            max-width: 250px;
+            background-color: var(--et-card-bg); /* Use card background for sidebar */
+            border-right: 1px solid var(--et-hover-bg);
+            box-shadow: var(--et-shadow-md);
+            height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1030; 
+            padding-top: 65px; 
+            transition: margin-left 0.3s ease; /* Smooth slide animation */
+        }
+        
+        #page-content-wrapper {
+            margin-left: 250px; /* Offset for the sidebar width on desktop */
+            padding-top: 65px; 
+            flex-grow: 1; 
+            min-height: 100vh;
+            padding: 65px 1.5rem 1.5rem 1.5rem; 
+            transition: margin-left 0.3s ease; /* Smooth slide animation */
+        }
+
+        /* Sidebar Navigation */
+        .sidebar-heading {
+            padding: 1rem 1.5rem 0.5rem;
+            font-size: 0.9rem;
+            color: #6c757d; 
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+        .sidebar-nav .nav-link {
+            color: var(--et-text-color);
+            padding: 0.75rem 1.5rem;
+            border-left: 3px solid transparent;
+            font-weight: 500;
+        }
+        .sidebar-nav .nav-link:hover {
+            background-color: var(--et-hover-bg);
+        }
+        .sidebar-nav .nav-link.active {
+            color: var(--et-primary-color);
+            background-color: var(--et-light-green);
+            border-left-color: var(--et-primary-color);
+        }
+
+        /* Mobile Adjustments (Sidebar collapse for screens < 992px) */
+        @media (max-width: 991.98px) {
+            #sidebar-wrapper {
+                margin-left: -250px; /* Hide sidebar off screen by default */
+                z-index: 104; /* Higher than navbar when open */
+            }
+            #page-content-wrapper {
+                margin-left: 0; /* No offset */
+                padding-left: 1rem;
+                padding-right: 1rem;
+            }
+            
+            /* When body.sidebar-toggled is active */
+            body.sidebar-toggled #sidebar-wrapper {
+                margin-left: 0; /* Show sidebar */
+            }
+            body.sidebar-toggled #page-content-wrapper {
+                /* No change to margin-left: 0, but content is now visually covered by the sidebar */
+                overflow: hidden; 
+            }
+        }
+        
+        /* KPI Card Styling */
+        .kpi-card {
+            border-left: 4px solid var(--et-primary-color);
+            transition: all 0.3s ease;
+        }
+        .kpi-card:hover {
+            box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15) !important;
+        }
+
+        /* Placeholder for Charts */
+        .chart-placeholder {
+            height: 250px;
+            background-color: var(--et-hover-bg);
+            border-radius: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #6c757d;
+        }
+        .table td, th{
+            color: var(--et-text-color);
+        }
+    </style>
+</head>
+<body id="admin-body">
+
+    <nav class="navbar navbar-expand-lg border-bottom fixed-top">
+        <div class="container-fluid px-3 px-lg-4">
+            <button class="btn btn-sm me-3 d-lg-none" id="sidebar-toggle" style="background-color: var(--et-hover-bg);" title="Toggle Sidebar">
+                <i class="bi bi-list"></i>
+            </button>
+            
+            <a class="navbar-brand d-flex align-items-center" href="admin-dashboard.html">
+                <span class="text-white p-1 me-2 rounded fw-bold" style="background-color: var(--et-primary-color);">AD</span>
+                <span class="fw-bold">Admin Portal</span>
+            </a>
+            
+            <div class="d-flex align-items-center ms-auto">
+                <button class="btn btn-sm rounded-circle me-3" style="background-color: var(--et-hover-bg);">
+                    <i class="bi bi-bell-fill text-danger"></i>
+                </button>
+                
+                <button class="btn btn-sm rounded-circle me-3" id="theme-toggle" title="Toggle Light/Dark Mode" style="background-color: var(--et-hover-bg);">
+                    <i class="bi bi-sun" id="theme-icon"></i>
+                </button>
+                
+                <div class="dropdown">
+                    <img src="path/to/admin_profile.jpg" class="rounded-circle profile-img-sm me-2" alt="Admin" data-bs-toggle="dropdown" aria-expanded="false" style="cursor: pointer; width: 44px; height: 44px;">
+                    <ul class="dropdown-menu dropdown-menu-end shadow">
+                        <li><h6 class="dropdown-header">Super Admin</h6></li>
+                        <li><a class="dropdown-item" href="#"><i class="bi bi-gear-fill me-2"></i> Settings</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item text-danger" href="login.html"><i class="bi bi-box-arrow-right me-2"></i> Logout</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </nav>
+<br><br>
+    <div id="sidebar-wrapper" class="d-lg-block">
+        <div class="sidebar-nav">
+            <div class="sidebar-heading mt-2">Core</div>
+            <a class="nav-link active" href="admin-dashboard.html">
+                <i class="bi bi-grid-fill me-2"></i> Dashboard
+            </a>
+            <a class="nav-link" href="#">
+                <i class="bi bi-people-fill me-2"></i> User Management
+            </a>
+            <a class="nav-link" href="#">
+                <i class="bi bi-file-earmark-text-fill me-2"></i> Content & Posts
+            </a>
+
+            <div class="sidebar-heading mt-4">Analytics & Logs</div>
+            <a class="nav-link" href="#">
+                <i class="bi bi-bar-chart-fill me-2"></i> Reports & KPIs
+            </a>
+            <a class="nav-link" href="#">
+                <i class="bi bi-activity me-2"></i> Activity Logs
+            </a>
+            <a class="nav-link" href="#">
+                <i class="bi bi-bug-fill me-2"></i> System Health
+            </a>
+
+            <div class="sidebar-heading mt-4">Tools</div>
+            <a class="nav-link" href="#">
+                <i class="bi bi-envelope-fill me-2"></i> Messaging
+            </a>
+            <a class="nav-link" href="#">
+                <i class="bi bi-wrench-fill me-2"></i> Site Settings
+            </a>
+        </div>
+    </div>
+<br>
+    <div class="mt-5 " id="page-content-wrapper">
+        <h1 class="fw-bold mb-4">System Overview</h1>
+
+        <div class="row g-4 mb-5">
+            <div class="col-lg-3 col-md-6">
+                <div class="card p-3 kpi-card shadow-sm">
+                    <div class="d-flex align-items-center">
+                        <div class="me-3 p-3 rounded-circle text-white" style="background-color: var(--et-primary-color);">
+                            <i class="bi bi-person-plus-fill fs-4"></i>
+                        </div>
+                        <div>
+                            <p class="text-uppercase text-muted mb-0 small fw-bold">Total Users</p>
+                            <h2 class="fw-bolder mb-0">1,500</h2>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+                <div class="card p-3 kpi-card shadow-sm" style="border-left-color: #ffc107;">
+                    <div class="d-flex align-items-center">
+                        <div class="me-3 p-3 rounded-circle text-white bg-warning">
+                            <i class="bi bi-pencil-square fs-4"></i>
+                        </div>
+                        <div>
+                            <p class="text-uppercase text-muted mb-0 small fw-bold">New Posts (24h)</p>
+                            <h2 class="fw-bolder mb-0">128</h2>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+                <div class="card p-3 kpi-card shadow-sm" style="border-left-color: #0dcaf0;">
+                    <div class="d-flex align-items-center">
+                        <div class="me-3 p-3 rounded-circle text-white bg-info">
+                            <i class="bi bi-activity fs-4"></i>
+                        </div>
+                        <div>
+                            <p class="text-uppercase text-muted mb-0 small fw-bold">Active Sessions</p>
+                            <h2 class="fw-bolder mb-0">345</h2>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-3 col-md-6">
+                <div class="card p-3 kpi-card shadow-sm" style="border-left-color: #dc3545;">
+                    <div class="d-flex align-items-center">
+                        <div class="me-3 p-3 rounded-circle text-white bg-danger">
+                            <i class="bi bi-flag-fill fs-4"></i>
+                        </div>
+                        <div>
+                            <p class="text-uppercase text-muted mb-0 small fw-bold">Pending Reports</p>
+                            <h2 class="fw-bolder mb-0">12</h2>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="row g-4 mb-5">
+            <div class="col-lg-8">
+                <div class="card p-4 shadow-sm">
+                    <h5 class="fw-bold mb-3">Monthly User Growth</h5>
+                    <div class="chart-placeholder">Placeholder for Line Chart (e.g., using Chart.js)</div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4">
+                <div class="card p-4 shadow-sm">
+                    <h5 class="fw-bold mb-3">Content Type Breakdown</h5>
+                    <div class="chart-placeholder">Placeholder for Pie Chart</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-12">
+                <div class="card p-4 shadow-sm">
+                    <h5 class="fw-bold mb-3">Recent System Activity</h5>
+                    <table class="table table-striped table-hover">
+                        <thead>
+                            <tr>
+                                <th>Timestamp</th>
+                                <th>User/Actor</th>
+                                <th>Action</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>20:30:15</td>
+                                <td>**Drex Cosmos** (Admin)</td>
+                                <td>Approved Post ID: 504</td>
+                                <td><span class="badge bg-success">SUCCESS</span></td>
+                            </tr>
+                            <tr>
+                                <td>20:25:40</td>
+                                <td>User ID: 1500</td>
+                                <td>New Registration</td>
+                                <td><span class="badge bg-info">INFO</span></td>
+                            </tr>
+                            <tr>
+                                <td>20:15:00</td>
+                                <td>System Health Check</td>
+                                <td>Database connection error</td>
+                                <td><span class="badge bg-danger">ERROR</span></td>
+                            </tr>
+                            <tr>
+                                <td>20:01:10</td>
+                                <td>User ID: 1205</td>
+                                <td>Reported User ID: 1001</td>
+                                <td><span class="badge bg-warning text-dark">PENDING</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+  <script src="../../pages/vendor/bootstrap-5.0.2-dist/js/bootstrap.min.js"></script>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const htmlElement = document.documentElement;
+            const adminBody = document.getElementById('admin-body');
+            const themeToggle = document.getElementById('theme-toggle');
+            const themeIcon = document.getElementById('theme-icon');
+            const sidebarToggle = document.getElementById('sidebar-toggle');
+            const STORAGE_KEY = 'eduTribeTheme';
+
+            // --- Theme Toggle Logic (Fixed) ---
+            const setTheme = (theme) => {
+                htmlElement.setAttribute('data-bs-theme', theme);
+                localStorage.setItem(STORAGE_KEY, theme);
+                if (theme === 'dark') {
+                    themeIcon.classList.remove('bi-sun');
+                    themeIcon.classList.add('bi-moon-stars-fill');
+                } else {
+                    themeIcon.classList.remove('bi-moon-stars-fill');
+                    themeIcon.classList.add('bi-sun');
+                }
+            };
+            
+            // Initialize Theme (Fixed to ensure it loads the saved state)
+            const storedTheme = localStorage.getItem(STORAGE_KEY);
+            let initialTheme = 'light';
+            if (storedTheme) {
+                initialTheme = storedTheme;
+            } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                initialTheme = 'dark';
+            }
+            setTheme(initialTheme); 
+
+            themeToggle.addEventListener('click', () => {
+                const currentTheme = htmlElement.getAttribute('data-bs-theme');
+                const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+                setTheme(newTheme);
+            });
+            
+            // --- Sidebar Toggle Logic for Mobile (Fixed) ---
+            if (sidebarToggle) {
+                sidebarToggle.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    adminBody.classList.toggle('sidebar-toggled');
+                });
+            }
+            
+            // Optional: Auto-close sidebar when switching to desktop view
+            window.addEventListener('resize', () => {
+                if (window.innerWidth >= 992) {
+                    adminBody.classList.remove('sidebar-toggled');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

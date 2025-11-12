@@ -1,0 +1,250 @@
+  /* Custom Theme Variables (Light Mode Default) */
+  :root,
+  [data-bs-theme="light"] {
+      --et-primary-color: #0dcf0d;
+      /* Brighter Green/Blue for main accents */
+      --et-light-green: #eafbe6;
+      /* Light background for sidebars */
+      --et-header-bg: #ffffff;
+      --et-body-bg: #bee7cc;
+      /* Classic Facebook Light Gray Background */
+      --et-text-color: #212529;
+      --et-card-bg: #ffffff;
+      --et-hover-bg: #e4e6eb;
+      --et-shadow-sm: 0 1px 4px rgba(0, 0, 0, 0.1);
+      /* Lighter shadow for cards/elements */
+      --et-shadow-md: 0 3px 8px rgba(0, 0, 0, 0.15);
+      /* Medium shadow for navbar/fixed elements */
+      --et-font-size-base: 1rem;
+  }
+
+  /* Dark Theme Variables */
+  [data-bs-theme="dark"] {
+      --et-primary-color: #0dcf0d;
+      --et-light-green: #2b4733;
+      --et-header-bg: #242526;
+      --et-body-bg: #1d3d2a;
+      --et-text-color: #e4e6eb;
+      --et-card-bg: #242526;
+      --et-hover-bg: #404142;
+      --et-shadow-sm: 0 1px 4px rgba(255, 255, 255, 0.05);
+      --et-shadow-md: 0 3px 8px rgba(255, 255, 255, 0.1);
+  }
+
+  /* General Body and Font Size Increase */
+  .body {
+      background-color: var(--et-body-bg);
+      color: var(--et-text-color);
+      font-size: var(--et-font-size-base);
+      /* Standard font size */
+  }
+
+  h6,
+  .fw-bold {
+      font-size: calc(var(--et-font-size-base) * 1.05);
+      /* Slightly larger bold text */
+  }
+
+  /* 1. Header Styling Enhancement */
+  .navbar {
+      background-color: var(--et-header-bg) !important;
+      border-bottom: 1px solid var(--et-hover-bg);
+      box-shadow: var(--et-shadow-md) !important;
+      border-radius: 0 0 13px 13px;
+      /* Added prominent shadow */
+  }
+
+  .navbar-brand .fw-bold {
+      font-size: 1.5rem;
+      /* Large logo text */
+      color: var(--et-primary-color) !important;
+  }
+
+  .nav-i {
+      background-color: var(--et-hover-bg) !important;
+      color: var(--et-text-color) !important;
+      font-size: 20px;
+  }
+
+  .search-bar-custom .form-control {
+      font-size: 0.95rem;
+  }
+
+  /* Main Content Padding/Margin */
+  .main-content-custom {
+      padding-top: 65px;
+  }
+
+  /* Custom Background Colors */
+  .bg-light-green-custom {
+      background-color: var(--et-light-green) !important;
+      border-radius: 0.75rem;
+      /* Increased rounding */
+      padding: 0.75rem;
+      box-shadow: var(--et-shadow-sm);
+      /* Subtle shadow on sidebar elements */
+  }
+
+  /* Card Styling */
+  .card {
+      background-color: var(--et-card-bg) !important;
+      border: none;
+      border-radius: 0.75rem;
+      /* color: var(--et-text-color) !important; */
+      box-shadow: var(--et-shadow-sm) !important;
+      /* Unified card shadow */
+  }
+
+  .card-header {
+      border-bottom: 1px solid var(--et-hover-bg) !important;
+      /* Lighter separator */
+  }
+.card-footer button{
+    color: var(--et-text-color) !important;
+}
+  /* Profile Image Sizes */
+  .profile-img-sm {
+      width: 44px;
+      /* Increased size */
+      height: 44px;
+      object-fit: cover;
+  }
+
+  .profile-img-md {
+      width: 55px;
+      /* Increased size */
+      height: 55px;
+      object-fit: cover;
+  }
+
+  /*  Sidebar Styling  */
+  @media (min-width: 992px) {
+      .fixed-sidebar-custom {
+          position: fixed;
+          top: 65px;
+          height: calc(100vh - 65px);
+          overflow-y: auto;
+          width: 20%;
+          padding-right: 12px;
+      }
+
+      /* sidebar padding */
+      .sidebar-left-custom,
+      .sidebar-right-custom {
+          padding: 1rem !important;
+      }
+  }
+
+  /* Left Sidebar Menu Items */
+  .list-group-item-action {
+      background-color: var(--et-card-bg) !important;
+      color: var(--et-text-color) !important;
+      font-size: 1.05rem;
+      /* Slightly larger font */
+      padding: 0.75rem 1rem;
+      /* More padding */
+      transition: background-color 0.2s;
+  }
+
+  .list-group-item-action i {
+      margin-right: 12px;
+      /* More space for icons */
+      font-size: 1.25rem;
+  }
+
+  .list-group-item-action:hover {
+      background-color: var(--et-hover-bg) !important;
+      border-radius: 0.5rem;
+  }
+
+  /* Right Sidebar Friends List */
+  .list-group-flush .list-group-item-action:hover {
+      background-color: var(--et-hover-bg) !important;
+  }
+
+  /* Feed Post Footer Buttons */
+  .feed-post-custom .card-footer button {
+      font-weight: bold;
+      /* Make buttons bolder */
+      padding: 0.6rem 0;
+      /* Increased vertical padding */
+  }
+
+  .feed-post-custom .card-footer button:hover {
+      background-color: var(--et-hover-bg) !important;
+      border-radius: 0.5rem;
+  }
+
+  /* create post page styles */
+
+      /* --- PAGE-SPECIFIC STYLES --- */
+        
+       
+
+        /* Post Card Styling */
+        .post-card {
+            border-radius: 1rem;
+            background-color: var(--et-card-bg);
+            color: var(--et-text-color);
+        }
+        .btn-primary-custom {
+            width: 100%;
+        }
+
+        /* Post Content Area (The unique post background feature) */
+        #postContent {
+            /* Ensures it takes on theme colors by default */
+            background-color: var(--et-card-bg); 
+            color: var(--et-text-color);
+
+            resize: none;
+            border: none;
+            transition: background-color 0.3s ease, color 0.3s ease;
+            height: 180px; 
+            font-size: 1.25rem;
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+        }
+        #postContent:focus {
+            box-shadow: none;
+        }
+        #postContent::placeholder {
+            color: var(--et-placeholder-color);
+        }
+
+        /* Custom style for color swatches */
+        .color-swatch {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: transform 0.15s ease, border-color 0.15s ease;
+        }
+        .color-swatch:hover {
+            transform: scale(1.1);
+        }
+        .color-swatch-active {
+            border-color: var(--et-heading-color);
+        }
+
+        /* Style for status messages */
+        .message-box {
+            padding: 1rem;
+            border-radius: 0.5rem;
+            display: none;
+            font-weight: bold;
+            text-align: center;
+        }
+        .message-box.error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .message-box.success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+  /* end of create post page styles */ 

@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Profile | Drex Cosmos</title>
+
+     <link href="../../pages/style/style.css" rel="stylesheet">
+  <link rel="stylesheet" href="../../pages/vendor/bootstrap-5.0.2-dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="../../pages/vendor/package/font/bootstrap-icons.css">
+
+    <style>
+
+
+        /* General Body and Font Size */
+        body {
+            background-color: var(--et-body-bg);
+            color: var(--et-text-color);
+            font-size: var(--et-font-size-base);
+        }
+        h6, .fw-bold {
+            font-size: calc(var(--et-font-size-base) * 1.05);
+        }
+
+        /* Header Styling */
+        .navbar {
+            background-color: var(--et-header-bg) !important;
+            border-bottom: 1px solid var(--et-hover-bg);
+            box-shadow: var(--et-shadow-md) !important;
+        }
+        .navbar-brand .fw-bold {
+             font-size: 1.5rem;
+             color: var(--et-primary-color) !important;
+        }
+        .search-bar-custom { max-width: 400px; width: 100%; }
+        .search-bar-custom .form-control { border-radius: 20px !important; background-color: var(--et-hover-bg); border: none; font-size: 0.95rem; }
+
+        /* Card Styling */
+        .card {
+            background-color: var(--et-card-bg);
+            border: none;
+            border-radius: 0.75rem; 
+            box-shadow: var(--et-shadow-sm); 
+        }
+        .profile-img-sm { width: 44px; height: 44px; object-fit: cover; }
+        .profile-img-md {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+        }
+
+        /* Main Content Padding/Margin */
+        .main-content-custom {
+            padding-top: 65px; 
+            min-height: calc(100vh - 65px);
+        }
+        
+        /* Edit Page Specific Styling */
+        .edit-sidebar {
+            background-color: var(--et-card-bg);
+            border-radius: 0.75rem;
+            padding: 1.5rem 0;
+            box-shadow: var(--et-shadow-sm);
+            /* Ensure the sidebar itself is fixed for scrolling on large screens if desired */
+        }
+        .edit-sidebar .nav-link {
+            color: var(--et-text-color);
+            padding: 0.75rem 1.5rem;
+            border-left: 3px solid transparent;
+            font-weight: 600;
+        }
+        .edit-sidebar .nav-link:hover {
+            background-color: var(--et-hover-bg);
+        }
+        .edit-sidebar .nav-link.active {
+            color: var(--et-primary-color);
+            background-color: var(--et-light-green);
+            border-left-color: var(--et-primary-color);
+        }
+        .form-control, .form-select {
+            background-color: var(--et-hover-bg);
+            border: 1px solid var(--et-hover-bg);
+            color: var(--et-text-color);
+        }
+        input:focus{
+            color: var(--et-text-color);
+        }
+        [data-bs-theme="dark"] .form-control, [data-bs-theme="dark"] .form-select {
+            background-color: #244421;
+            border-color: #24441e;
+        }
+    </style>
+</head>
+<body class="body">
+
+    <nav class="navbar navbar-expand-lg border-bottom fixed-top">
+        <div class="container-fluid px-3 px-lg-5">
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <span class="text-white p-1 me-2 rounded fw-bold" style="background-color: var(--et-primary-color);">ET</span>
+                <span class="fw-bold d-none d-sm-block">EduTribe</span>
+            </a>
+            <form class="d-none d-lg-flex mx-auto search-bar-custom">
+                <div class="input-group">
+                    <span class="input-group-text rounded-start-pill"><i class="bi bi-search"></i></span>
+                    <input type="search" class="form-control rounded-end-pill" placeholder="Search EduTribe" aria-label="Search">
+                </div>
+            </form>
+            <div class="d-flex align-items-center">
+                <img src="path/to/drex_cosmos_profile.jpg" class="rounded-circle profile-img-sm me-2 d-none d-md-block" alt="Profile Picture">
+                <span class="fw-bold me-3 d-none d-md-inline">Drex Cosmos</span>
+                <button class="btn btn-sm rounded-circle" id="theme-toggle" title="Toggle Light/Dark Mode" style="background-color: var(--et-hover-bg);">
+                    <i class="bi bi-sun" id="theme-icon"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container main-content-custom py-4 mt-5">
+        <div class="row">
+
+            <div class="col-12 mb-4 d-lg-none">
+                
+                    
+                    <div class="edit-sidebar shadow-sm text-center">
+                    <h5 class="px-4 fw-bold mb-3">Settings</h5>
+                    <div class="nav flex-row nav-pills text-center" id="v-pills-tab" role="tablist" aria-orientation="vertical">
+                        <a class="nav-link active " id="v-pills-general-tab" data-bs-toggle="pill" href="#v-pills-general" role="tab" aria-controls="v-pills-general" aria-selected="true"><i class="bi bi-person-fill me-2"></i> General Info</a>
+                        <a class="nav-link" id="v-pills-work-tab" data-bs-toggle="pill" href="#v-pills-work" role="tab" aria-controls="v-pills-work" aria-selected="false"><i class="bi bi-briefcase-fill me-2"></i> Work & Education</a>
+                        <a class="nav-link" id="v-pills-photos-tab" data-bs-toggle="pill" href="#v-pills-photos" role="tab" aria-controls="v-pills-photos" aria-selected="false"><i class="bi bi-camera-fill me-2"></i> Profile Photos</a>
+                        <a class="nav-link" id="v-pills-privacy-tab" data-bs-toggle="pill" href="#v-pills-privacy" role="tab" aria-controls="v-pills-privacy" aria-selected="false"><i class="bi bi-shield-lock-fill me-2"></i> Privacy</a>
+                    </div>
+                </div>
+                
+            </div>
+            
+            <div class="col-lg-3 mb-4 d-none d-lg-block">
+                <div class="edit-sidebar shadow-sm">
+                    <h5 class="px-4 fw-bold mb-3">Settings</h5>
+                    <div class="nav flex-column nav-pills" id="v-pills-tab" role="tablist" aria-orientation="vertical">
+                        <a class="nav-link active" id="v-pills-general-tab" data-bs-toggle="pill" href="#v-pills-general" role="tab" aria-controls="v-pills-general" aria-selected="true"><i class="bi bi-person-fill me-2"></i> General Info</a>
+                        <a class="nav-link" id="v-pills-work-tab" data-bs-toggle="pill" href="#v-pills-work" role="tab" aria-controls="v-pills-work" aria-selected="false"><i class="bi bi-briefcase-fill me-2"></i> Work & Education</a>
+                        <a class="nav-link" id="v-pills-photos-tab" data-bs-toggle="pill" href="#v-pills-photos" role="tab" aria-controls="v-pills-photos" aria-selected="false"><i class="bi bi-camera-fill me-2"></i> Profile Photos</a>
+                        <a class="nav-link" id="v-pills-privacy-tab" data-bs-toggle="pill" href="#v-pills-privacy" role="tab" aria-controls="v-pills-privacy" aria-selected="false"><i class="bi bi-shield-lock-fill me-2"></i> Privacy</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-9">
+                <div class="card p-4 p-md-5 shadow-lg">
+                    <h2 class="fw-bolder mb-4 border-bottom pb-3">Edit Your Profile</h2>
+
+                    <div class="tab-content" id="v-pills-tabContent">
+                        
+                        <div class="tab-pane fade show active" id="v-pills-general" role="tabpanel" aria-labelledby="v-pills-general-tab">
+                            <h4 class="mb-4">Personal Information</h4>
+                            <form>
+                                <div class="row mb-3">
+                                    <div class="col-md-6 mb-3 mb-md-0">
+                                        <label for="firstName" class="form-label fw-bold">First Name</label>
+                                        <input type="text" class="form-control" id="firstName" value="Drex">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="lastName" class="form-label fw-bold">Last Name</label>
+                                        <input type="text" class="form-control" id="lastName" value="Cosmos">
+                                    </div>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label for="bio" class="form-label fw-bold">Bio / Tagline</label>
+                                    <textarea class="form-control" id="bio" rows="3">Coding the future, one line at a time.</textarea>
+                                </div>
+
+                                <div class="row mb-3">
+                                    <div class="col-md-6 mb-3 mb-md-0">
+                                        <label for="currentCity" class="form-label fw-bold">Current City</label>
+                                        <input type="text" class="form-control" id="currentCity" value="Bamenda">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="relationship" class="form-label fw-bold">Relationship Status</label>
+                                        <select id="relationship" class="form-select">
+                                            <option>Single</option>
+                                            <option>In a relationship</option>
+                                            <option selected>It's Complicated</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="d-flex justify-content-end mt-4 pt-3 border-top">
+                                    <button type="submit" class="btn btn-success btn-lg fw-bold" style="background-color: var(--et-primary-color); border-color: var(--et-primary-color);">Save Changes</button>
+                                </div>
+                            </form>
+                        </div>
+                        
+                        <div class="tab-pane fade" id="v-pills-work" role="tabpanel" aria-labelledby="v-pills-work-tab">
+                            <h4 class="mb-4">Work and Education History</h4>
+                            <div class="card mb-4 p-3" style="background-color: var(--et-hover-bg) !important;">
+                                <h6 class="fw-bold">Current Job</h6>
+                                <p class="mb-1">Software Engineer at **TechCorp**</p>
+                                <small class="text-muted">Jan 2024 - Present</small>
+                                <button class="btn btn-sm btn-link text-danger text-end">Remove</button>
+                            </div>
+                            <div class="card mb-4 p-3" style="background-color: var(--et-hover-bg) !important;">
+                                <h6 class="fw-bold">University</h6>
+                                <p class="mb-1">Computer Science at **UNI-B**</p>
+                                <small class="text-muted">2018 - 2022</small>
+                                <button class="btn btn-sm btn-link text-danger text-end">Remove</button>
+                            </div>
+                            <button class="btn btn-primary fw-bold" style="background-color: var(--et-primary-color); border-color: var(--et-primary-color);">
+                                <i class="bi bi-plus-circle me-1"></i> Add New Entry
+                            </button>
+                        </div>
+
+                        <div class="tab-pane fade" id="v-pills-photos" role="tabpanel" aria-labelledby="v-pills-photos-tab">
+                            <h4 class="mb-4">Manage Profile and Cover Photos</h4>
+                            <div class="mb-4 d-flex align-items-center p-3 card" style="background-color: var(--et-hover-bg) !important;">
+                                <img src="path/to/drex_cosmos_profile.jpg" class="rounded-circle profile-img-md me-4" alt="Profile Picture">
+                                <div>
+                                    <p class="fw-bold mb-1">Update Profile Picture</p>
+                                    <small class="text-muted">Your current profile photo.</small>
+                                    <input type="file" class="form-control mt-2" accept="image/*">
+                                </div>
+                            </div>
+                            <div class="mb-4 p-3 card" style="background-color: var(--et-hover-bg) !important;">
+                                <p class="fw-bold mb-2">Update Cover Photo</p>
+                                <input type="file" class="form-control" accept="image/*">
+                            </div>
+                            <div class="d-flex justify-content-end mt-4 pt-3 border-top">
+                                <button type="submit" class="btn btn-success btn-lg fw-bold" style="background-color: var(--et-primary-color); border-color: var(--et-primary-color);">Upload & Save Photos</button>
+                            </div>
+                        </div>
+
+                        <div class="tab-pane fade" id="v-pills-privacy" role="tabpanel" aria-labelledby="v-pills-privacy-tab">
+                            <h4 class="mb-4">Privacy Settings</h4>
+                            <div class="form-check form-switch mb-3 p-3 card" style="background-color: var(--et-hover-bg) !important;">
+                                <input class="form-check-input" type="checkbox" id="flexSwitchCheckDefault" checked>
+                                <label class="form-check-label fw-bold" for="flexSwitchCheckDefault">Who can see your posts?</label>
+                                <small class="text-muted d-block ms-5 ps-2">Currently set to 'Friends Only'.</small>
+                            </div>
+                            <div class="form-check form-switch mb-3 p-3 card" style="background-color: var(--et-hover-bg) !important;">
+                                <input class="form-check-input" type="checkbox" id="flexSwitchCheckChecked">
+                                <label class="form-check-label fw-bold" for="flexSwitchCheckChecked">Allow friend requests?</label>
+                                <small class="text-muted d-block ms-5 ps-2">Currently set to 'Everyone'.</small>
+                            </div>
+                            <div class="d-flex justify-content-end mt-4 pt-3 border-top">
+                                <button type="submit" class="btn btn-success btn-lg fw-bold" style="background-color: var(--et-primary-color); border-color: var(--et-primary-color);">Save Privacy</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../../pages/vendor/bootstrap-5.0.2-dist/js/bootstrap.min.js"></script>
+    <script src="../../pages/vendor/bootstrap-5.0.2-dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Theme Toggle Logic (Same as before)
+            const htmlElement = document.documentElement;
+            const themeToggle = document.getElementById('theme-toggle');
+            const themeIcon = document.getElementById('theme-icon');
+            const STORAGE_KEY = 'eduTribeTheme';
+
+            const setTheme = (theme) => {
+                htmlElement.setAttribute('data-bs-theme', theme);
+                localStorage.setItem(STORAGE_KEY, theme);
+                if (theme === 'dark') {
+                    themeIcon.classList.remove('bi-sun');
+                    themeIcon.classList.add('bi-moon-stars-fill');
+                } else {
+                    themeIcon.classList.remove('bi-moon-stars-fill');
+                    themeIcon.classList.add('bi-sun');
+                }
+            };
+            const storedTheme = localStorage.getItem(STORAGE_KEY);
+            let initialTheme = 'light';
+            if (storedTheme) {
+                initialTheme = storedTheme;
+            } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                initialTheme = 'dark';
+            }
+            setTheme(initialTheme);
+            themeToggle.addEventListener('click', () => {
+                const currentTheme = htmlElement.getAttribute('data-bs-theme');
+                const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+                setTheme(newTheme);
+            });
+         
+            
+        });
+    </script>
+</body>
+</html>

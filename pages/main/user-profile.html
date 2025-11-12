@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drex Cosmos | Profile</title>
+    <link href="../../pages/style/style.css" rel="stylesheet">
+    <link rel="stylesheet" href="../../pages/vendor/bootstrap-5.0.2-dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+    <style>
+        .profile-img-sm {
+            width: 44px;
+            height: 44px;
+            object-fit: cover;
+        }
+
+        .profile-img-lg {
+            width: 300px;
+            /* Large profile picture size */
+            height: 300px;
+            border: 4px solid var(--et-card-bg);
+            /* White/Dark background border */
+            position: absolute;
+            bottom: -50px;
+            /* Position over the cover photo */
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+        }
+
+        /* Profile Header Area */
+        .profile-header-container {
+            background-color: var(--et-card-bg);
+            box-shadow: var(--et-shadow-md);
+            padding-bottom: 20px;
+        }
+
+        .cover-photo {
+            height: 350px;
+            /* Standard size for cover photo */
+            background-image: url('../img/secretheart.jpg');
+            background-size: cover;
+            background-position: center;
+            border-radius: 0 0 0.75rem 0.75rem;
+        }
+
+        /* Profile Navigation Bar (Tabs) */
+        .profile-nav {
+            border-top: 1px solid var(--et-hover-bg);
+        }
+
+        .profile-nav .nav-link {
+            color: var(--et-text-color);
+            font-weight: bold;
+            border-bottom: 3px solid transparent;
+            padding: 0.75rem 1rem;
+            margin-right: 0.5rem;
+        }
+
+        .profile-nav .nav-link.active,
+        .profile-nav .nav-link:hover {
+            color: var(--et-primary-color);
+            border-bottom-color: var(--et-primary-color);
+            background-color: transparent !important;
+        }
+
+        /* Main Content Padding/Margin */
+        .main-content-custom {
+            padding-top: 65px;
+            min-height: calc(100vh - 65px);
+        }
+
+        /* Responsive adjustments for cover photo */
+        @media (max-width: 768px) {
+            .cover-photo {
+                height: 200px;
+            }
+
+            .profile-img-lg {
+                width: 200px;
+                height: 200px;
+                bottom: -70px;
+            }
+        }
+    </style>
+</head>
+
+<body class="body">
+
+    <nav class="navbar navbar-expand-lg border-bottom fixed-top">
+        <div class="container-fluid px-3 px-lg-5">
+            <a class="navbar-brand d-flex align-items-center" href="#">
+                <span class="text-white p-1 me-2 rounded fw-bold"
+                    style="background-color: var(--et-primary-color);">ET</span>
+                <span class="fw-bold d-none d-sm-block">EduTribe</span>
+            </a>
+            <form class="d-none d-lg-flex mx-auto search-bar-custom">
+                <div class="input-group">
+                    <span class="input-group-text rounded-start-pill"><i class="bi bi-search"></i></span>
+                    <input type="search" class="form-control rounded-end-pill" placeholder="Search EduTribe"
+                        aria-label="Search">
+                </div>
+            </form>
+            <div class="d-flex align-items-center">
+                <a href="user-profile.html" class="text-decoration-none d-flex">
+                    <img src="../img/profile.png" class="rounded-circle profile-img-sm me-2  d-md-block"
+                        alt="Profile Picture">
+                    <span class="fw-bold me-3 d-none d-md-inline">Drex Cosmos</span>
+                </a>
+                <button class="btn btn-sm rounded-circle" id="theme-toggle" title="Toggle Light/Dark Mode"
+                    style="background-color: var(--et-hover-bg);">
+                    <i class="bi bi-sun" id="theme-icon"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid main-content-custom">
+
+        <div class="row pt-3 justify-content-center">
+            <div class="col-lg-10 col-md-12">
+                <div class="profile-header-container">
+                    <div class="cover-photo position-relative mb-5 mx-2 mx-md-0">
+                        <button class="btn btn-sm btn-light position-absolute bottom-0 end-0 m-3 fw-bold rounded-3">
+                            <i class="bi bi-camera me-1"></i> Edit Cover Photo
+                        </button>
+                        <img src="../img/profile.png" class="rounded-circle profile-img-lg" alt="Profile Picture">
+                    </div>
+
+                    <div class="text-center pt-5 px-3">
+                        <h1 class="fw-bolder mb-0">Drex Cosmos</h1>
+                        <p class="text-muted fs-5">"Coding the future, one line at a time."</p>
+
+                        <div class="d-flex justify-content-center mb-4">
+                            <button class="btn btn-lg btn-success me-2 fw-bold"
+                                style="background-color: var(--et-primary-color); border-color: var(--et-primary-color);">
+                                <i class="bi bi-person-plus-fill me-1"></i> Add Friend
+                            </button>
+                            <a href="edith-profile.html">
+                            <button class="btn btn-lg btn-secondary me-2 fw-bold"
+                                style="background-color: var(--et-hover-bg); color: var(--et-text-color);">
+                                <i class="bi bi-pencil-fill me-1"></i> Edit Profile
+                            </button></a>
+                            <button class="btn btn-lg btn-secondary fw-bold"
+                                style="background-color: var(--et-hover-bg); color: var(--et-text-color);">
+                                <i class="bi bi-three-dots"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="profile-nav d-flex justify-content-center justify-content-md-start mx-md-5 mt-3">
+                        <ul class="nav nav-pills">
+                            <li class="nav-item"><a class="nav-link " href="#">Posts</a></li>
+                            <li class="nav-item d-non d-sm-block"><a class="nav-link" href="#">About</a></li>
+                            <li class="nav-item d-non d-sm-block"><a class="nav-link" href="#">Friends</a></li>
+                            <li class="nav-item d-non d-sm-block"><a class="nav-link" href="#">Photos</a></li>
+                            <li class="nav-item dropdown d-sm-none">
+                                <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#" role="button"
+                                    aria-expanded="false">More</a>
+                                <ul class="dropdown-menu">
+                                    <li><a class="dropdown-item" href="#">About</a></li>
+                                    <li><a class="dropdown-item" href="#">Friends</a></li>
+                                    <li><a class="dropdown-item" href="#">Photos</a></li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row justify-content-center mt-4 pb-5">
+            <div class="col-lg-10 col-md-12">
+                <div class="row">
+                    <div class="col-lg-4 d-none d-lg-block">
+                        <div class="card p-3 mb-4">
+                            <h5 class="fw-bold mb-3"><i class="bi bi-info-circle me-2"></i> Intro</h5>
+                            <ul class="list-unstyled">
+                                <li class="mb-2"><i class="bi bi-briefcase-fill me-2 text-muted"></i> Software Engineer
+                                    at **TechCorp**</li>
+                                <li class="mb-2"><i class="bi bi-mortarboard-fill me-2 text-muted"></i> Studied Computer
+                                    Science at **UNI-B**</li>
+                                <li class="mb-2"><i class="bi bi-house-door-fill me-2 text-muted"></i> Lives in
+                                    **Bamenda, Cameroon**</li>
+                                <li class="mb-2"><i class="bi bi-heart-fill me-2 text-muted"></i> **Single**</li>
+                                <li class="mb-2"><i class="bi bi-clock-fill me-2 text-muted"></i> Joined **EduTribe** in
+                                    2023</li>
+                            </ul>
+                            <button class="btn w-100 btn-light fw-bold"
+                                style="background-color: var(--et-hover-bg);">Edit Bio</button>
+                        </div>
+
+                        <div class="card p-3 mb-4">
+                            <h5 class="fw-bold mb-3">Photos</h5>
+                            <div class="row g-1">
+                                <div class="col-4"><img src="path/to/photo_1.jpg" class="img-fluid rounded" alt="Photo">
+                                </div>
+                                <div class="col-4"><img src="path/to/photo_2.jpg" class="img-fluid rounded" alt="Photo">
+                                </div>
+                                <div class="col-4"><img src="path/to/photo_3.jpg" class="img-fluid rounded" alt="Photo">
+                                </div>
+                                <div class="col-4"><img src="path/to/photo_4.jpg" class="img-fluid rounded" alt="Photo">
+                                </div>
+                                <div class="col-4"><img src="path/to/photo_5.jpg" class="img-fluid rounded" alt="Photo">
+                                </div>
+                                <div class="col-4"><img src="path/to/photo_6.jpg" class="img-fluid rounded" alt="Photo">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-8">
+
+                        <div class="card mb-4 shadow-sm">
+                            <div class="card-body">
+                                <div class="d-flex align-items-center pb-3 border-bottom">
+                                    <img src="../img/profile.png"
+                                        class="rounded-circle profile-img-sm me-3" alt="Profile Picture">
+                                    <input type="text" class="form-control rounded-pill border-0"
+                                        style="background-color: var(--et-hover-bg); font-size: 1.05rem;"
+                                        placeholder="What's on your mind, Drex?">
+                                </div>
+                                <div class="d-flex justify-content-around pt-3">
+                                    <button class="btn btn-light w-100 me-2 fw-bold"><i
+                                            class="bi bi-images text-success me-2"></i> Photo/Video</button>
+                                    <button class="btn btn-light w-100 fw-bold"><i
+                                            class="bi bi-mic-fill text-danger me-2"></i> Audio Note</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card mb-4 shadow-sm feed-post-custom">
+                            <div class="card-header border-0 d-flex align-items-center"
+                                style="background-color: var(--et-card-bg);">
+                                <img src="../img/profile.png" class="rounded-circle profile-img-sm me-3"
+                                    alt="Post Author">
+                                <div>
+                                    <h6 class="mb-0 fw-bold">Drex Cosmos</h6>
+                                    <small class="text-muted">3 mins ago <i class="bi bi-globe"></i></small>
+                                </div>
+                                <button class="btn btn-sm btn-link ms-auto text-muted"><i
+                                        class="bi bi-three-dots"></i></button>
+                            </div>
+                            <div class="card-body pt-0">
+                                <p class="card-text"><span class="fw-bold" style="font-size: 1.1rem;">Just finished a
+                                        deep dive into React Hooks. The state management is so much cleaner now! Anyone
+                                        else prefer `useState` over class components?</span></p>
+                            </div>
+                            <div class="px-3 pb-2 d-flex align-items-center text-muted">
+                                <i class="bi bi-hand-thumbs-up-fill me-1 text-primary"></i>
+                                <span>25 Likes</span>
+                                <span class="ms-auto">10 Comments</span>
+                            </div>
+                            <div class="card-footer d-flex justify-content-around p-0 border-top">
+                                <button class="btn w-100 py-2"><i class="bi bi-hand-thumbs-up me-1"></i> Like</button>
+                                <button class="btn w-100 py-2"><i class="bi bi-chat-right me-1"></i> Comment</button>
+                                <button class="btn w-100 py-2"><i class="bi bi-share me-1"></i> Share</button>
+                            </div>
+                        </div>
+
+                        <div class="card mb-4 shadow-sm feed-post-custom">
+                            <div class="card-header border-0 d-flex align-items-center"
+                                style="background-color: var(--et-card-bg);">
+                                <img src="../img/profile.png" class="rounded-circle profile-img-sm me-3"
+                                    alt="Post Author">
+                                <div>
+                                    <h6 class="mb-0 fw-bold">Drex Cosmos</h6>
+                                    <small class="text-muted">3 mins ago <i class="bi bi-globe"></i></small>
+                                </div>
+                                <button class="btn btn-sm btn-link ms-auto text-muted"><i
+                                        class="bi bi-three-dots"></i></button>
+                            </div>
+                            <div class="card-body pt-0">
+                                <p class="card-text"><span class="fw-bold" style="font-size: 1.1rem;">Just finished a
+                                        deep dive into React Hooks. The state management is so much cleaner now! Anyone
+                                        else prefer `useState` over class components?</span></p>
+                            </div>
+                            <div class="px-3 pb-2 d-flex align-items-center text-muted">
+                                <i class="bi bi-hand-thumbs-up-fill me-1 text-primary"></i>
+                                <span>25 Likes</span>
+                                <span class="ms-auto">10 Comments</span>
+                            </div>
+                            <div class="card-footer d-flex justify-content-around p-0 border-top">
+                                <button class="btn w-100 py-2"><i class="bi bi-hand-thumbs-up me-1"></i> Like</button>
+                                <button class="btn w-100 py-2"><i class="bi bi-chat-right me-1"></i> Comment</button>
+                                <button class="btn w-100 py-2"><i class="bi bi-share me-1"></i> Share</button>
+                                <button class="btn w-100 py-2"><i class="bi bi-person me-1"></i> Save</button>
+
+                            </div>
+                        </div>
+
+                        <div class="card mb-4 shadow-sm feed-post-custom">
+                            <div class="card-header border-0 d-flex align-items-center"
+                                style="background-color: var(--et-card-bg);">
+                                <img src="../img/profile.png" class="rounded-circle profile-img-sm me-3"
+                                    alt="Post Author">
+                                <div>
+                                    <h6 class="mb-0 fw-bold">Drex Cosmos</h6>
+                                    <small class="text-muted">3 mins ago <i class="bi bi-globe"></i></small>
+                                </div>
+                                <button class="btn btn-sm btn-link ms-auto text-muted"><i
+                                        class="bi bi-three-dots"></i></button>
+                            </div>
+                            <div class="card-body pt-0">
+                                <p class="card-text"><span class="fw-bold" style="font-size: 1.1rem;">Just finished a
+                                        deep dive into React Hooks. The state management is so much cleaner now! Anyone
+                                        else prefer `useState` over class components?</span></p>
+                            </div>
+                            <div class="px-3 pb-2 d-flex align-items-center text-muted">
+                                <i class="bi bi-hand-thumbs-up-fill me-1 text-primary"></i>
+                                <span>25 Likes</span>
+                                <span class="ms-auto">10 Comments</span>
+                            </div>
+                            <div class="card-footer d-flex justify-content-around p-0 border-top">
+                                <button class="btn w-100 py-2"><i class="bi bi-hand-thumbs-up me-1"></i> Like</button>
+                                <button class="btn w-100 py-2"><i class="bi bi-chat-right me-1"></i> Comment</button>
+                                <button class="btn w-100 py-2"><i class="bi bi-share me-1"></i> Share</button>
+                            </div>
+                        </div>
+
+                        <div class="card mb-4 shadow-sm feed-post-custom">
+                            <div class="card-header border-0 d-flex align-items-center"
+                                style="background-color: var(--et-card-bg);">
+                                <img src="../img/profile.png" class="rounded-circle profile-img-sm me-3"
+                                    alt="Post Author">
+                                <div>
+                                    <h6 class="mb-0 fw-bold">Drex Cosmos</h6>
+                                    <small class="text-muted">3 mins ago <i class="bi bi-globe"></i></small>
+                                </div>
+                                <button class="btn btn-sm btn-link ms-auto text-muted"><i
+                                        class="bi bi-three-dots"></i></button>
+                            </div>
+                            <div class="card-body pt-0">
+                                <p class="card-text"><span class="fw-bold" style="font-size: 1.1rem;">Just finished a
+                                        deep dive into React Hooks. The state management is so much cleaner now! Anyone
+                                        else prefer `useState` over class components?</span></p>
+                            </div>
+                            <div class="px-3 pb-2 d-flex align-items-center text-muted">
+                                <i class="bi bi-hand-thumbs-up-fill me-1 text-primary"></i>
+                                <span>25 Likes</span>
+                                <span class="ms-auto">10 Comments</span>
+                            </div>
+                            <div class="card-footer d-flex justify-content-around p-0 border-top">
+                                <button class="btn w-100 py-2"><i class="bi bi-hand-thumbs-up me-1"></i> Like</button>
+                                <button class="btn w-100 py-2"><i class="bi bi-chat-right me-1"></i> Comment</button>
+                                <button class="btn w-100 py-2"><i class="bi bi-share me-1"></i> Share</button>
+                            </div>
+                        </div>
+
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../../pages/vendor/bootstrap-5.0.2-dist/js/bootstrap.min.js"></script>
+    <script src="../../pages/vendor/bootstrap-5.0.2-dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const htmlElement = document.documentElement;
+            const themeToggle = document.getElementById('theme-toggle');
+            const themeIcon = document.getElementById('theme-icon');
+            const STORAGE_KEY = 'eduTribeTheme';
+
+            // Theme Toggle Functions 
+            const setTheme = (theme) => {
+                htmlElement.setAttribute('data-bs-theme', theme);
+                localStorage.setItem(STORAGE_KEY, theme);
+                updateIcon(theme);
+            };
+
+            const updateIcon = (theme) => {
+                if (theme === 'dark') {
+                    themeIcon.classList.remove('bi-sun');
+                    themeIcon.classList.add('bi-moon-stars-fill');
+                } else {
+                    themeIcon.classList.remove('bi-moon-stars-fill');
+                    themeIcon.classList.add('bi-sun');
+                }
+            };
+
+            // Initialize Theme
+            const storedTheme = localStorage.getItem(STORAGE_KEY);
+            let initialTheme = 'light';
+            if (storedTheme) {
+                initialTheme = storedTheme;
+            } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                initialTheme = 'dark';
+            }
+            setTheme(initialTheme);
+            themeToggle.addEventListener('click', () => {
+                const currentTheme = htmlElement.getAttribute('data-bs-theme');
+                const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+                setTheme(newTheme);
+            });
+
+            // NOTE: The Like button logic is NOT included here as it's not the primary function of the profile page, 
+            // but you can copy/paste it from your other file if desired.
+        });
+    </script>
+</body>
+
+</html>
